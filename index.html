@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#cfe6ec">
+  <title>Vườn Giang | Tropical fruit trees shipped to all 50 states</title>
+  <meta name="description" content="Mango, longan, lychee, jackfruit and more, grown at the Vườn Giang home nursery and shipped live to every US state.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Roboto+Slab:wght@800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a class="skip" href="#trees" data-i18n="skip">Skip to the trees</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top">Vườn Giang</a>
+    <nav data-i18n-aria="nav.label" aria-label="Main">
+      <a href="#trees" data-i18n="nav.trees">Trees</a>
+      <a href="#shipping" data-i18n="nav.shipping">Shipping</a>
+      <a href="#about" data-i18n="nav.about">About us</a>
+      <a href="#order" data-i18n="nav.order">Order</a>
+    </nav>
+    <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="vi" lang="vi" aria-pressed="false">Tiếng Việt</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section id="trees" class="hero" aria-labelledby="hero-title">
+      <div class="title-block">
+        <h1 id="hero-title">
+          <span class="leaf-pair" aria-hidden="true"></span>
+          <span data-i18n="hero.title">9 Fruit Trees That Bear Fruit All Year</span>
+          <span class="leaf-pair flip" aria-hidden="true"></span>
+        </h1>
+        <p class="ribbon"><span class="sprig" aria-hidden="true"></span><span data-i18n="hero.ribbon">Nature's gifts, every season</span><span class="sprig" aria-hidden="true"></span></p>
+        <p class="lede" data-i18n="hero.lede">Grown in our home nursery and shipped live to all 50 states.</p>
+      </div>
+
+      <div class="ship-bar">
+        <label for="state" class="ship-label" data-i18n="tag.title">Ship to</label>
+        <select id="state">
+          <option value="" data-i18n="tag.choose">Choose your state</option>
+        </select>
+        <p id="tag-result" class="tag-result" aria-live="polite"></p>
+        <div class="filter" role="group" data-i18n-aria="trees.filterLabel" aria-label="Filter trees">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true" data-i18n="trees.all">All trees</button>
+          <button type="button" class="chip" data-filter="outdoor" aria-pressed="false" disabled data-i18n="trees.outdoor">Grows outside in my state</button>
+        </div>
+      </div>
+
+      <ol id="card-grid" class="card-grid"></ol>
+
+      <div class="wood-banner">
+        <span class="seal" aria-hidden="true"></span>
+        <div>
+          <p class="banner-title" data-i18n="banner.title">Plant today for a harvest tomorrow</p>
+          <p class="banner-tagline" data-i18n="banner.tagline">Fresh, natural and abundant.</p>
+        </div>
+        <a class="button" href="#order" data-i18n="banner.cta">Order trees</a>
+      </div>
+    </section>
+
+    <section id="more-trees" class="trees" aria-labelledby="trees-title">
+      <h2 id="trees-title" data-i18n="trees.title">More trees from our nursery</h2>
+      <ul id="tree-list" class="tree-list"></ul>
+      <p class="note" data-i18n="trees.note">Prices include the tree and its pot. Shipping is quoted by box size and destination.</p>
+    </section>
+
+    <section id="shipping" class="shipping" aria-labelledby="shipping-title">
+      <h2 id="shipping-title" data-i18n="ship.title">How a live tree gets to you</h2>
+      <ol class="steps">
+        <li>
+          <h3 data-i18n="ship.1.title">We pick your tree</h3>
+          <p data-i18n="ship.1.body">We choose a healthy, well-rooted tree and water it the day before it ships.</p>
+        </li>
+        <li>
+          <h3 data-i18n="ship.2.title">We pack the roots</h3>
+          <p data-i18n="ship.2.body">The root ball is wrapped to hold moisture, the leaves are tied in, and the tree is braced upright in its box.</p>
+        </li>
+        <li>
+          <h3 data-i18n="ship.3.title">It ships early in the week</h3>
+          <p data-i18n="ship.3.body">Trees leave on Monday to Wednesday so they don't sit in a warehouse over the weekend. We hold shipments when it's freezing at your end.</p>
+        </li>
+        <li>
+          <h3 data-i18n="ship.4.title">You unpack it the day it arrives</h3>
+          <p data-i18n="ship.4.body">Open the box, water the tree and keep it in bright shade for a week before full sun. Text us a photo if anything looks wrong.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-title">
+      <h2 id="about-title" data-i18n="about.title">About Vườn Giang</h2>
+      <p data-i18n-html="about.p1"><em>Vườn</em> means garden. Vườn Giang started as the fruit trees in our own backyard and grew into a small nursery for people who miss the fruit they grew up with, or want to taste it for the first time.</p>
+      <p data-i18n="about.p2">Every tree is grown from cuttings, grafts or air layers we make ourselves, so you get a named variety that fruits sooner than a seedling.</p>
+    </section>
+
+    <section id="order" class="order" aria-labelledby="order-title">
+      <h2 id="order-title" data-i18n="order.title">Order a tree</h2>
+      <div class="order-grid">
+        <div>
+          <p data-i18n="order.intro">Add trees from the list above, then send us your request. We'll reply with a shipping quote and payment options within a day.</p>
+          <address class="contact-card">
+            <p class="contact-title" data-i18n="contact.title">Contact us</p>
+            <p><span class="contact-label" data-i18n="contact.name">Contact name</span>
+              <span class="contact-value">Em Giang</span></p>
+            <p><span class="contact-label" data-i18n="contact.address">Nursery address</span>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=3620+W+Louise+Place,+Fullerton,+CA+92833" target="_blank" rel="noopener">3620 W Louise Place<br>Fullerton, CA 92833</a></p>
+            <p><span class="contact-label" data-i18n="order.contact">Call or text</span>
+              <a href="tel:+17144893427">(714) 489-3427</a></p>
+            <p><span class="contact-label" data-i18n="contact.email">Email</span>
+              <a href="mailto:cdang62@yahoo.com">cdang62@yahoo.com</a></p>
+          </address>
+        </div>
+        <form id="order-form" class="order-form">
+          <h3 data-i18n="order.listTitle" aria-hidden="true">Trees you want</h3>
+          <fieldset class="choices">
+            <legend class="visually-hidden" data-i18n="order.listTitle">Trees you want</legend>
+            <div id="tree-choices" class="choice-grid"></div>
+          </fieldset>
+          <label for="name" data-i18n="order.name">Your name</label>
+          <input id="name" name="name" autocomplete="name" required>
+          <label for="zip" data-i18n="order.zip">Shipping ZIP code</label>
+          <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" required>
+          <p id="form-error" class="form-error" role="alert"></p>
+          <button type="submit" class="button" data-i18n="order.submit">Email my order request</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="wordmark">Vườn Giang</p>
+    <p data-i18n="footer.tagline">Home-grown tropical fruit trees, shipped to all 50 states.</p>
+    <p class="footer-contact"><a href="https://www.google.com/maps/search/?api=1&amp;query=3620+W+Louise+Place,+Fullerton,+CA+92833" target="_blank" rel="noopener">3620 W Louise Place, Fullerton, CA 92833</a> <a href="tel:+17144893427">(714) 489-3427</a> <a href="mailto:cdang62@yahoo.com">cdang62@yahoo.com</a></p>
+  </footer>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

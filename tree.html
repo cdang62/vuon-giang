@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#cfe6ec">
+  <title>Vườn Giang</title>
+  <meta name="description" content="Tree varieties grown at the Vườn Giang home nursery and shipped live to every US state.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Roboto+Slab:wght@800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a class="skip" href="#varieties" data-i18n="skip">Skip to the trees</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Vườn Giang</a>
+    <nav data-i18n-aria="nav.label" aria-label="Main">
+      <a href="index.html#trees" data-i18n="nav.trees">Trees</a>
+      <a href="index.html#shipping" data-i18n="nav.shipping">Shipping</a>
+      <a href="index.html#about" data-i18n="nav.about">About us</a>
+      <a href="index.html#order" data-i18n="nav.order">Order</a>
+    </nav>
+    <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="vi" lang="vi" aria-pressed="false">Tiếng Việt</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero detail" aria-labelledby="detail-title">
+      <a class="back-link" href="index.html#trees" data-i18n="detail.back">Back to all trees</a>
+      <div class="title-block">
+        <h1 id="detail-title">
+          <span class="leaf-pair" aria-hidden="true"></span>
+          <span id="detail-name"></span>
+          <span class="leaf-pair flip" aria-hidden="true"></span>
+        </h1>
+        <p class="ribbon"><span class="sprig" aria-hidden="true"></span><span data-i18n="detail.ribbon">Varieties we grow</span><span class="sprig" aria-hidden="true"></span></p>
+        <p id="detail-intro" class="lede"></p>
+      </div>
+
+      <ol id="varieties" class="card-grid variety-grid"></ol>
+
+      <div class="wood-banner">
+        <span class="seal" aria-hidden="true"></span>
+        <div>
+          <p class="banner-title" data-i18n="banner.title">Plant today for a harvest tomorrow</p>
+          <p class="banner-tagline" data-i18n="banner.tagline">Fresh, natural and abundant.</p>
+        </div>
+        <a class="button" href="index.html#order" data-i18n="detail.cta">Ask about these trees</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="wordmark">Vườn Giang</p>
+    <p data-i18n="footer.tagline">Home-grown tropical fruit trees, shipped to all 50 states.</p>
+    <p class="footer-contact"><a href="https://www.google.com/maps/search/?api=1&amp;query=3620+W+Louise+Place,+Fullerton,+CA+92833" target="_blank" rel="noopener">3620 W Louise Place, Fullerton, CA 92833</a> <a href="tel:+17144893427">(714) 489-3427</a> <a href="mailto:cdang62@yahoo.com">cdang62@yahoo.com</a></p>
+  </footer>
+
+  <script type="module" src="/src/tree.js"></script>
+</body>
+</html>
