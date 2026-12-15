@@ -1,13 +1,14 @@
 // Edit this list to match what you have in stock. Varieties and sizes are samples.
 //
-// featured: true  = shown as an illustrated card in "9 fruit trees that bear fruit all year"
+// featured: true  = shown as an illustrated card at the top of the page
 // art             = which drawing to use (see illustrations.js)
+// photo           = optional photo (in public/images) shown on the card instead of the drawing
 // badge           = color of the numbered circle on the card
 // desc            = one-line description on the card, in English and Vietnamese
 // varietyVi       = Vietnamese variety name, only when it differs from the English one
 // zone            = the coldest USDA hardiness zone the tree survives outdoors (10.5 = 10b)
 export const TREES = [
-  // The 9 featured all-year trees, in card order
+  // The featured trees, in card order
   { featured: true, slug: "guava", art: "guava", badge: "#2f6a2a", name: "Guava", vn: "Ổi", variety: "Ruby Supreme", size: "3 gal, 2–3 ft", zone: 9.5, color: "#e8737f",
     desc: { en: "Fruits several times a year in warm climates.", vi: "Ra trái nhiều đợt trong năm ở vùng khí hậu ấm." },
     intro: {
@@ -128,26 +129,34 @@ export const TREES = [
         desc: { en: "Small and golden, with buttery, fiberless flesh.", vi: "Trái nhỏ vàng óng, thịt mịn như bơ, không xơ." },
         fruit: { skin: "#f3c21e", flesh: "#f7ad1e", seeds: "#f3e3b0", shape: "mango" } },
     ] },
-  { featured: true, art: "avocado", badge: "#2f6a2a", name: "Avocado", vn: "Bơ", variety: "Lamb Hass", size: "3 gal, 2–3 ft", zone: 9.5, color: "#4f7a28",
-    desc: { en: "Long harvest: ripe fruit can hang on the tree for months.", vi: "Mùa thu hoạch dài: trái chín giữ trên cây được nhiều tháng." } },
-  { featured: true, art: "jaboticaba", badge: "#1d1a24", name: "Jaboticaba", vn: "Nho thân gỗ", variety: "Sabara", size: "3 gal, 2 ft", zone: 9.5, color: "#3a1d4a",
-    desc: { en: "Fruits directly on the trunk several times a year.", vi: "Ra trái ngay trên thân, nhiều lần trong năm." } },
-  { featured: true, art: "loquat", badge: "#2f6a2a", name: "Loquat", vn: "Nhót tây", variety: "Big Jim", size: "3 gal, 2–3 ft", zone: 8, color: "#f29a1f",
-    desc: { en: "Small, cold-tolerant tree with a long fruiting season.", vi: "Cây nhỏ, chịu lạnh khá, mùa trái kéo dài." } },
-  { featured: true, art: "tamarind", badge: "#9a5a1e", name: "Tamarind", vn: "Me", variety: "Sweet Thai", varietyVi: "Me Thái ngọt", size: "3 gal, 2 ft", zone: 10, color: "#8a5a2b",
-    desc: { en: "Reliable tree whose pods ripen over a long season.", vi: "Cây dễ trồng, trái me chín rải rác trong mùa dài." } },
-  { featured: true, art: "starfruit", badge: "#2f6a2a", name: "Starfruit", vn: "Khế", variety: "Fwang Tung", size: "3 gal, 2–3 ft", zone: 10, color: "#f2d02a",
-    desc: { en: "Produces several harvests a year in warm areas.", vi: "Cho nhiều đợt trái mỗi năm ở vùng ấm." } },
-  { featured: true, art: "pitaya", badge: "#d0336f", name: "Dragon fruit", vn: "Thanh long", variety: "Red flesh", varietyVi: "Ruột đỏ", size: "1 gal, 3 cuttings", zone: 10, color: "#c8256e",
-    desc: { en: "Blooms at night and fruits many times a year.", vi: "Nở hoa về đêm và ra trái nhiều đợt trong năm." } },
 
-  // More trees, shown in the list below the cards
-  { name: "Longan",      vn: "Nhãn",      variety: "Kohala",      size: "3 gal, 2–3 ft", zone: 10,   color: "#c9a46a" },
-  { name: "Lychee",      vn: "Vải",       variety: "Mauritius",   size: "3 gal, 2–3 ft", zone: 10,   color: "#c8323f" },
-  { name: "Jackfruit",   vn: "Mít",       variety: "Thai", varietyVi: "Thái", size: "3 gal, 2–3 ft", zone: 10.5, color: "#a7b33a" },
-  { name: "Star apple",  vn: "Vú sữa",    variety: "Lò Rèn",      size: "3 gal, 2–3 ft", zone: 10.5, color: "#6e3a63" },
-  { name: "Soursop",     vn: "Mãng cầu xiêm", variety: "Seedling", varietyVi: "Cây hạt", size: "3 gal, 2 ft", zone: 10.5, color: "#5b8a3a" },
-  { name: "Sapodilla",   vn: "Hồng xiêm", variety: "Alano",       size: "3 gal, 2 ft",   zone: 10,   color: "#8a5a3a" },
+  { featured: true, slug: "sugar-cane", art: "sugarcane", photo: "images/sugarcane.jpg", badge: "#7a3f6e", name: "Sugar cane", vn: "Mía", variety: "Ông Địa Cutting", varietyVi: "Mía Ông Địa Khúc", size: "1 gal, 3 cuttings", zone: 9, color: "#7a3f6e",
+    desc: { en: "Fast-growing sweet canes you can cut all year in warm areas.", vi: "Mía lớn nhanh, ngọt, ở vùng ấm chặt ăn được quanh năm." },
+    intro: {
+      en: "Mía Ông Địa, the striped cane with round, swollen joints, grown in pots at our nursery.",
+      vi: "Mía Ông Địa, giống mía sọc với những đốt tròn, phình to, trồng trong chậu tại vườn.",
+    },
+    // Varieties shown on the sugar cane detail page (tree.html?t=sugar-cane).
+    varieties: [
+      { name: "Ông Địa Cutting", vn: "Mía Ông Địa Khúc", zone: 9,
+        skin: { en: "Striped red, yellow and green", vi: "Sọc đỏ, vàng và xanh" }, flesh: { en: "Pale cream", vi: "Trắng ngà" },
+        sizeLabel: { en: "Cane", vi: "Thân" }, fruitSize: { en: "Short, round, swollen joints", vi: "Đốt ngắn, tròn, phình to" },
+        desc: { en: "Named for its pot-bellied joints, like the belly of Ông Địa.", vi: "Có tên từ những đốt mía tròn phình như bụng Ông Địa." },
+        photo: "images/sugarcane-ong-dia.jpg",
+        fruit: { skin: "#a8324a", flesh: "#f3ecd2", seeds: "#e2d6a8", stripe: "#e8b23a", shape: "cane" } },
+      { name: "Ông Địa in a 3-Gallon Pot", vn: "Mía Ông Địa Chậu 3 Gallon", zone: 9,
+        skin: { en: "Striped red, yellow and green", vi: "Sọc đỏ, vàng và xanh" }, flesh: { en: "Pale cream", vi: "Trắng ngà" },
+        sizeLabel: { en: "Cane", vi: "Thân" }, fruitSize: { en: "Short, round, swollen joints", vi: "Đốt ngắn, tròn, phình to" },
+        desc: { en: "Rooted canes already growing in a 3-gallon nursery pot.", vi: "Mía đã ra rễ, đang lớn trong chậu 3 gallon." },
+        photo: "images/sugarcane.jpg",
+        fruit: { skin: "#a8324a", flesh: "#f3ecd2", seeds: "#e2d6a8", stripe: "#e8b23a", shape: "cane" } },
+      { name: "Ông Địa in a 5-Gallon Pot", vn: "Mía Ông Địa Chậu 5 Gallon", zone: 9,
+        skin: { en: "Striped red, yellow and green", vi: "Sọc đỏ, vàng và xanh" }, flesh: { en: "Pale cream", vi: "Trắng ngà" },
+        sizeLabel: { en: "Cane", vi: "Thân" }, fruitSize: { en: "Short, round, swollen joints", vi: "Đốt ngắn, tròn, phình to" },
+        desc: { en: "Larger, established canes growing in a 5-gallon nursery pot.", vi: "Mía lớn hơn, đã bén rễ, trồng trong chậu 5 gallon." },
+        photo: "images/sugarcane.jpg",
+        fruit: { skin: "#a8324a", flesh: "#f3ecd2", seeds: "#e2d6a8", stripe: "#e8b23a", shape: "cane" } },
+    ] },
 ];
 
 // Warmest USDA zone found in each state (10.5 = 10b).

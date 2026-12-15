@@ -58,11 +58,11 @@ function render() {
           <h2 class="variety-name">${main}${alt !== main ? `<span class="alt">${alt}</span>` : ""}</h2>
           <p class="desc">${v.desc[lang]}</p>
         </div>
-        <div class="art fruit-art">${fruitArt(v.fruit)}</div>
+        <div class="art fruit-art">${v.photo ? `<img src="${v.photo}" alt="${t.varietyPhotoAlt(main)}" loading="lazy">` : fruitArt(v.fruit)}</div>
         <dl class="facts">
           ${v.skin ? `<div><dt>${t.skin}</dt><dd>${v.skin[lang]}</dd></div>` : ""}
           <div><dt>${t.flesh}</dt><dd>${v.flesh[lang]}</dd></div>
-          <div><dt>${t.fruitSize}</dt><dd>${v.fruitSize[lang]}</dd></div>
+          <div><dt>${v.sizeLabel ? v.sizeLabel[lang] : t.fruitSize}</dt><dd>${v.fruitSize[lang]}</dd></div>
         </dl>
         <div class="tree-fit ${fit.kind ? "is-" + fit.kind : ""}"><span class="fit-label">${fit.label}</span>${fit.detail}</div>
       </li>`;

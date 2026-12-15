@@ -155,24 +155,6 @@ main > section { padding: clamp(3rem, 8vw, 6rem) var(--gutter); }
 }
 .lede { margin: 1rem auto 0; font-size: var(--s0); font-weight: 500; color: var(--jungle-dark); max-width: 44ch; }
 
-/* State picker and filter, on a cream panel */
-.ship-bar {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem;
-  max-width: 72rem; margin: 1.75rem auto 0;
-  padding: 1rem 1.25rem;
-  background: rgba(251, 247, 228, .94);
-  border-radius: 14px;
-  box-shadow: 0 6px 18px rgba(30, 50, 10, .2);
-}
-.ship-label { font: 900 var(--s1) var(--slab); color: var(--jungle); }
-.ship-bar select {
-  font: 500 var(--s0) var(--body); color: var(--ink);
-  padding: 0 0.75rem; border: 2px solid var(--jungle); border-radius: 8px; background: #fff;
-  min-width: 12rem; cursor: pointer;
-}
-.tag-result { flex: 1 1 18rem; margin: 0; font-size: var(--s-1); line-height: 1.4; }
-.tag-result strong { font-weight: 800; }
-
 /* The 3 x 3 card grid */
 .card-grid {
   list-style: none; padding: 0;
@@ -211,6 +193,9 @@ main > section { padding: clamp(3rem, 8vw, 6rem) var(--gutter); }
 .card .desc { margin: 0.2rem 0 0; font-size: var(--s-1); font-weight: 500; line-height: 1.35; color: #2b3a20; }
 .card .art { margin: 0.5rem -0.25rem 0.25rem; }
 .card .art svg { display: block; width: 100%; height: auto; }
+/* A photo shows whole, scaled to the same height as the drawings and centered */
+.card .art:has(img) { aspect-ratio: 11 / 8; overflow: hidden; display: flex; justify-content: center; }
+.card .art img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; border-radius: 10px; }
 .card .tree-fit { font-size: 0.8rem; margin-top: auto; }
 
 /* Wooden sign at the bottom */
@@ -237,47 +222,18 @@ main > section { padding: clamp(3rem, 8vw, 6rem) var(--gutter); }
 .banner-tagline { margin: 0.15rem 0 0; font: italic 700 var(--s0) var(--body); color: #e3f08a; }
 .wood-banner .button { text-decoration: none; display: inline-flex; align-items: center; }
 
-/* Trees: a nursery availability list */
-.trees { background: #fff; }
-.trees h2 { margin-bottom: 2rem; }
 .section-head {
   display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
   gap: 1rem 2rem; margin-bottom: 2rem;
 }
-.filter { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.chip {
-  font: 500 var(--s-1) var(--body);
-  padding: 0.45rem 1rem;
-  border-radius: 999px;
-  border: 1.5px solid var(--ink);
-  background: transparent; color: var(--ink);
-  cursor: pointer;
-}
-.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.chip:disabled { opacity: 0.4; cursor: not-allowed; }
-
-.tree-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-.tree {
-  display: grid;
-  grid-template-columns: 1.25rem minmax(11rem, 1.2fr) minmax(9rem, 0.8fr) minmax(14rem, 2fr);
-  gap: 0.5rem 1.5rem;
-  align-items: center;
-  padding: 1.1rem 0;
-  border-bottom: 1px solid var(--leaf-soft);
-}
-.tree[hidden] { display: none; }
-.swatch { width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--c); }
-.tree-name { font-weight: 700; font-size: var(--s1); line-height: 1.2; }
-.tree-name .vn { display: block; font: 400 var(--s0)/1.2 var(--hand); color: var(--kraft-dark); }
-.tree-size { font-size: var(--s-1); }
 .tree-fit { font-size: var(--s-1); line-height: 1.4; }
 .tree-fit .fit-label { display: block; font-weight: 700; }
 .tree-fit.is-outdoor .fit-label { color: var(--leaf); }
 .tree-fit.is-pot .fit-label { color: var(--kraft-dark); }
 
-.chip, .button { transition: background-color 180ms ease, color 180ms ease; }
+.button { transition: background-color 180ms ease, color 180ms ease; }
 @media (prefers-reduced-motion: reduce) {
-  .chip, .button { transition: none; }
+  .button { transition: none; }
 }
 
 .note { margin-top: 1.5rem; font-size: var(--s-1); }
@@ -347,17 +303,6 @@ main > section { padding: clamp(3rem, 8vw, 6rem) var(--gutter); }
 
 /* Responsive */
 @media (max-width: 1000px) {
-  .tree {
-    grid-template-columns: 1.25rem minmax(0, 1fr);
-    grid-template-areas:
-      "sw name"
-      ".  size"
-      ".  fit";
-  }
-  .swatch { grid-area: sw; }
-  .tree-name { grid-area: name; }
-  .tree-size { grid-area: size; }
-  .tree-fit { grid-area: fit; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -392,8 +337,6 @@ main > section { padding: clamp(3rem, 8vw, 6rem) var(--gutter); }
   .hero { padding-top: 1rem; }
   .hero h1 { font-size: clamp(1.75rem, 8.5vw, 2.4rem); gap: 0.4rem; }
   .ribbon { padding: 0.45rem 0.9rem; }
-  .ship-bar { padding: 1rem; }
-  .ship-bar select { flex: 1 1 100%; }
   .fronds svg { width: 120px; }
   .wood-banner .button { width: 100%; justify-content: center; }
 

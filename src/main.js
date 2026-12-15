@@ -1,23 +1,17 @@
 import "./styles.css";
-import { TREES, STATES, ORDER_EMAIL } from "./data.js";
+import { TREES, ORDER_EMAIL } from "./data.js";
 import { STRINGS, detectLang, applyText } from "./i18n.js";
 import { ART, frond } from "./illustrations.js";
 
 const zoneLabel = (z) => `${Math.floor(z)}${z % 1 ? "b" : "a"}`;
 
-const stateSelect = document.getElementById("state");
-const tagResult = document.getElementById("tag-result");
-const list = document.getElementById("tree-list");
 const grid = document.getElementById("card-grid");
-const chips = document.querySelectorAll(".chip");
-const outdoorChip = document.querySelector('[data-filter="outdoor"]');
 const treeChoices = document.getElementById("tree-choices");
 const form = document.getElementById("order-form");
 const formError = document.getElementById("form-error");
 const langButtons = document.querySelectorAll("[data-lang]");
 
 const order = new Set(); // indexes of the trees ticked in the order form
-let filter = "all";
 let lang = detectLang();
 let t = STRINGS[lang];
 
@@ -33,49 +27,26 @@ fronds.setAttribute("aria-hidden", "true");
 fronds.innerHTML = ["f1", "f2", "f3", "f4"].map(frond).join("");
 document.querySelector(".hero").prepend(fronds);
 
-for (const state of Object.keys(STATES)) {
-  stateSelect.add(new Option(state, state));
-}
-// Remember the visitor's state so detail pages can show what grows there.
-const savedState = localStorage.getItem("state");
-if (savedState && STATES[savedState]) stateSelect.value = savedState;
-
 function applyStaticText() {
   applyText(lang);
   document.title = t["meta.title"];
   document.querySelector('meta[name="description"]').content = t["meta.description"];
 }
 
-function fitFor(tree, state) {
-  const z = zoneLabel(tree.zone);
-  if (!state) return { kind: "", ...t.fitAny(z) };
-  if (STATES[state] >= tree.zone) return { kind: "outdoor", ...t.fitOutdoor(state, z) };
-  return { kind: "pot", ...t.fitPot() };
+function fitFor(tree) {
+  return { kind: "", ...t.fitAny(zoneLabel(tree.zone)) };
 }
 
 const fitBlock = (fit) =>
   `<div class="tree-fit ${fit.kind ? "is-" + fit.kind : ""}"><span class="fit-label">${fit.label}</span>${fit.detail}</div>`;
 
-function emptyNote(container, selector, state) {
-  if (filter === "outdoor" && !container.querySelector(`${selector}:not([hidden])`)) {
-    const el = document.createElement("li");
-    el.className = "note";
-    el.textContent = t.noneOutdoor(state);
-    container.append(el);
-  }
-}
-
 function render() {
-  const state = stateSelect.value;
   grid.innerHTML = "";
-  list.innerHTML = "";
   let n = 0;
 
   for (const tree of TREES) {
-    const fit = fitFor(tree, state);
-    const hidden = filter === "outdoor" && fit.kind !== "outdoor";
+    const fit = fitFor(tree);
     const li = document.createElement("li");
-    li.hidden = hidden;
 
     if (tree.featured) {
       n += 1;
@@ -89,45 +60,15 @@ function render() {
             : treeName(tree)}<span class="alt">${treeOtherName(tree)}</span></h3>
           <p class="desc">${tree.desc[lang]}</p>
         </div>
-        <div class="art">${ART[tree.art]()}</div>
+        <div class="art">${tree.photo
+          ? `<img src="${tree.photo}" alt="${t.photoAlt(treeName(tree))}" loading="lazy">`
+          : ART[tree.art]()}</div>
         ${fitBlock(fit)}
         ${tree.varieties ? `<span class="card-more">${t.cardMore(tree.varieties.length)}</span>` : ""}`;
       if (tree.slug) li.classList.add("has-link");
       grid.append(li);
-    } else {
-      li.className = "tree";
-      li.innerHTML = `
-        <span class="swatch" style="--c:${tree.color}" aria-hidden="true"></span>
-        <div class="tree-name">${treeName(tree)} <span class="vn">${treeOtherName(tree)}, ${treeVariety(tree)}</span></div>
-        <div class="tree-size">${tree.size}</div>
-        ${fitBlock(fit)}`;
-      list.append(li);
     }
   }
-
-  emptyNote(grid, ".card", state);
-  emptyNote(list, ".tree", state);
-}
-
-function renderTag() {
-  const state = stateSelect.value;
-  outdoorChip.disabled = !state;
-  if (!state) {
-    tagResult.textContent = t["tag.default"];
-    if (filter === "outdoor") setFilter("all");
-    return;
-  }
-  const outdoor = TREES.filter((tree) => STATES[state] >= tree.zone).length;
-  tagResult.innerHTML =
-    outdoor === TREES.length ? t.tagAll(TREES.length, state)
-    : outdoor ? t.tagSome(outdoor, TREES.length, state)
-    : t.tagNone(TREES.length, state);
-}
-
-function setFilter(value) {
-  filter = value;
-  chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === value)));
-  render();
 }
 
 // Checkbox for every tree in the order form.
@@ -145,18 +86,11 @@ function setLang(next, remember = true) {
   if (remember) localStorage.setItem("lang", lang);
   formError.textContent = "";
   applyStaticText();
-  renderTag();
   render();
   renderChoices();
 }
 
 langButtons.forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
-stateSelect.addEventListener("change", () => {
-  localStorage.setItem("state", stateSelect.value);
-  renderTag();
-  render();
-});
-chips.forEach((c) => c.addEventListener("click", () => setFilter(c.dataset.filter)));
 
 treeChoices.addEventListener("change", (e) => {
   const i = Number(e.target.value);
@@ -180,7 +114,7 @@ form.addEventListener("submit", (e) => {
   });
   const body = [
     `${t.emailName}: ${form.elements.name.value}`,
-    `${t.emailZip}: ${form.elements.zip.value}${stateSelect.value ? ` (${stateSelect.value})` : ""}`,
+    `${t.emailZip}: ${form.elements.zip.value}`,
     "",
     `${t.emailTrees}:`,
     ...lines,

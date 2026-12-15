@@ -1,4 +1,4 @@
-// Flat SVG drawings for the 9 featured tree cards: the tree, plus a cut fruit at the lower right.
+// Flat SVG drawings for the featured tree cards: the tree, plus a cut fruit at the lower right.
 // Each drawing is decorative; the card text names the tree for screen readers.
 
 const BARK = "#7a4f2a";
@@ -150,6 +150,35 @@ export const ART = {
         ${[[-6, -4], [0, -7], [6, -3], [-3, 3], [4, 5], [-8, 4], [8, 2], [0, 0]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="#1d1a14"/>`).join("")}
       </g>`);
   },
+  sugarcane: () => {
+    // A clump of jointed purple-green canes with long arching leaves, plus cut pieces at the lower right.
+    const canes = [[78, 150, 70, 40], [94, 150, 92, 26], [110, 150, 114, 32], [126, 150, 134, 46]];
+    const cane = ([x1, y1, x2, y2]) => {
+      const joints = [0.2, 0.4, 0.6, 0.8].map((f) => {
+        const x = x1 + (x2 - x1) * f, y = y1 + (y2 - y1) * f;
+        return `<line x1="${x - 5}" y1="${y}" x2="${x + 5}" y2="${y}" stroke="#3d2340" stroke-width="2.2" stroke-linecap="round"/>`;
+      }).join("");
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#7a3f6e" stroke-width="9" stroke-linecap="round"/>
+        <line x1="${x1 - 2}" y1="${y1}" x2="${x2 - 2}" y2="${y2}" stroke="#a6619a" stroke-width="2.5" stroke-linecap="round"/>${joints}`;
+    };
+    const leaf = (d) => `<path d="${d}" stroke="#3f8a2f" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="${d}" stroke="#8cc84b" stroke-width="1.4" stroke-linecap="round" fill="none"/>`;
+    const leaves = [
+      "M70 42 C52 30 36 40 26 62", "M70 42 C60 22 74 10 88 8", "M92 28 C80 12 62 12 50 20",
+      "M92 28 C104 10 124 8 138 16", "M114 34 C130 18 156 22 170 42", "M114 34 C110 18 100 10 92 8",
+      "M134 48 C150 40 172 50 180 72", "M78 96 C60 90 46 100 40 116", "M118 90 C136 84 152 94 160 110",
+    ];
+    return svg(`${ground(56)}
+      ${canes.map(cane).join("")}
+      ${leaves.map(leaf).join("")}
+      <g transform="translate(176 136)">
+        <rect x="-22" y="-9" width="30" height="11" rx="2" fill="#7a3f6e" transform="rotate(-12)"/>
+        <line x1="-8" y1="-9" x2="-8" y2="2" stroke="#3d2340" stroke-width="2" transform="rotate(-12)"/>
+        <rect x="-4" y="2" width="28" height="11" rx="2" fill="#7a3f6e"/>
+        <rect x="18" y="2" width="6" height="11" rx="1" fill="#efe6b8"/>
+        <line x1="8" y1="2" x2="8" y2="13" stroke="#3d2340" stroke-width="2"/>
+      </g>`);
+  },
 };
 
 // Palm frond for the jungle edges of the hero.
@@ -210,7 +239,27 @@ function mangoFruit({ skin, flesh, seeds, blush }) {
   </svg>`;
 }
 
-export function fruitArt({ skin, flesh, seeds, shape = "round", blush }) {
+// Sugar cane: a jointed striped stalk piece and a cut end showing the fibrous inside.
+function caneFruit({ skin, flesh, seeds, stripe }) {
+  const joint = (x) => `<rect x="${x - 2}" y="34" width="4" height="52" rx="2" fill="#f1e6c4"/>`;
+  const seg = (x, w) => `<rect x="${x}" y="36" width="${w}" height="48" rx="14" fill="${skin}"/>
+    <path d="M${x + 6} 46 h${w - 12} M${x + 4} 60 h${w - 8} M${x + 6} 74 h${w - 12}" stroke="${stripe}" stroke-width="3" stroke-linecap="round" opacity=".85"/>`;
+  const fibers = [];
+  for (let k = 0; k < 12; k++) {
+    const a = (k / 12) * Math.PI * 2;
+    fibers.push(`<circle cx="${(126 + 11 * Math.cos(a)).toFixed(1)}" cy="${(60 + 11 * Math.sin(a)).toFixed(1)}" r="1.3" fill="${seeds}"/>`);
+  }
+  return `<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <ellipse cx="80" cy="100" rx="64" ry="5" fill="#000" opacity=".12"/>
+    ${seg(10, 44)}${seg(52, 44)}${joint(53)}
+    <ellipse cx="126" cy="60" rx="22" ry="24" fill="${skin}"/>
+    <ellipse cx="126" cy="60" rx="18" ry="20" fill="${flesh}"/>
+    ${fibers.join("")}
+  </svg>`;
+}
+
+export function fruitArt({ skin, flesh, seeds, shape = "round", blush, stripe }) {
+  if (shape === "cane") return caneFruit({ skin, flesh, seeds, stripe });
   if (shape === "bell") return bellFruit({ skin, flesh, seeds });
   if (shape === "mango") return mangoFruit({ skin, flesh, seeds, blush });
   const ry = shape === "oval" ? 30 : 26;
