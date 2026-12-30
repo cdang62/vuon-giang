@@ -3,13 +3,14 @@
 // featured: true  = shown as an illustrated card at the top of the page
 // art             = which drawing to use (see illustrations.js)
 // photo           = optional photo (in public/images) shown on the card instead of the drawing
+// photoAlt        = optional description of that photo for screen readers, in English and Vietnamese
 // badge           = color of the numbered circle on the card
 // desc            = one-line description on the card, in English and Vietnamese
 // varietyVi       = Vietnamese variety name, only when it differs from the English one
 // zone            = the coldest USDA hardiness zone the tree survives outdoors (10.5 = 10b)
 export const TREES = [
   // The featured trees, in card order
-  { featured: true, slug: "guava", art: "guava", badge: "#2f6a2a", name: "Guava", vn: "Ổi", variety: "Ruby Supreme", size: "3 gal, 2–3 ft", zone: 9.5, color: "#e8737f",
+  { featured: true, slug: "guava", art: "guava", photo: "images/guava-thai-ruby.jpg", photoAlt: { en: "Guavas growing on the tree", vi: "Trái ổi trên cây" }, badge: "#2f6a2a", name: "Guava", vn: "Ổi", variety: "Ruby Supreme", size: "3 gal, 2–3 ft", zone: 9.5, color: "#e8737f",
     desc: { en: "Fruits several times a year in warm climates.", vi: "Ra trái nhiều đợt trong năm ở vùng khí hậu ấm." },
     intro: {
       en: "From crisp white guavas eaten green, the way they're sold at Vietnamese markets, to sweet pink ones and cold-hardy cousins.",
@@ -22,6 +23,10 @@ export const TREES = [
         flesh: { en: "Pink-red", vi: "Hồng đỏ" }, fruitSize: { en: "Medium", vi: "Vừa" },
         desc: { en: "Sweet and mild with few seeds. An easy, all-round eating guava.", vi: "Ngọt dịu, ít hạt. Giống ổi ăn tươi dễ chịu." },
         fruit: { skin: "#b9d24f", flesh: "#ef6f82", seeds: "#f6dcc0", shape: "round" } },
+      { name: "Thai Ruby seedless", vn: "Ổi Thái Ruby không hạt", zone: 9.5,
+        photo: "images/guava-thai-ruby.jpg",
+        flesh: { en: "Pink-red", vi: "Hồng đỏ" }, fruitSize: { en: "Large", vi: "To" },
+        desc: { en: "Big, bumpy green fruit, crisp and sweet, with almost no seeds.", vi: "Trái to, vỏ xanh sần sùi, giòn ngọt, hầu như không hạt." } },
       { name: "Queen", vn: "Ổi Nữ Hoàng", zone: 9.5,
         flesh: { en: "White", vi: "Trắng" }, fruitSize: { en: "Large", vi: "To" },
         desc: { en: "Big, crisp fruit for eating while still green.", vi: "Trái to, giòn, ăn lúc còn xanh." },

@@ -61,7 +61,7 @@ function render() {
           <p class="desc">${tree.desc[lang]}</p>
         </div>
         <div class="art">${tree.photo
-          ? `<img src="${tree.photo}" alt="${t.photoAlt(treeName(tree))}" loading="lazy">`
+          ? `<img src="${tree.photo}" alt="${tree.photoAlt?.[lang] ?? t.photoAlt(treeName(tree))}" loading="lazy">`
           : ART[tree.art]()}</div>
         ${fitBlock(fit)}
         ${tree.varieties ? `<span class="card-more">${t.cardMore(tree.varieties.length)}</span>` : ""}`;
